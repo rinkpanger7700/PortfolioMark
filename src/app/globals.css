@@ -88,4 +88,7 @@ body {
   section {
     @apply scroll-mt-20;
   }
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle at top, hsl(var(--primary) / 0.1), transparent 40%);
+  }
 }

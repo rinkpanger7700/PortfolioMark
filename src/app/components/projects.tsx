@@ -1,9 +1,7 @@
 "use client";
 
 import { useState } from 'react';
-import Image from 'next/image';
 import { projects } from '@/lib/portfolio-data';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Card, CardContent, CardHeader, CardTitle, CardFooter } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -15,14 +13,6 @@ type Project = typeof projects[0];
 export default function Projects() {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
 
-  const getImageUrl = (id: string) => {
-    return PlaceHolderImages.find(img => img.id === id)?.imageUrl || '';
-  };
-  
-  const getImageHint = (id: string) => {
-    return PlaceHolderImages.find(img => img.id === id)?.imageHint || '';
-  };
-
   return (
     <section id="projects" className="container py-24 sm:py-32">
       <h2 className="text-3xl font-bold text-center tracking-tight text-foreground sm:text-4xl font-headline">
@@ -33,21 +23,11 @@ export default function Projects() {
       <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
         {projects.map(project => (
           <Card key={project.id} className="flex flex-col overflow-hidden hover:shadow-lg hover:shadow-primary/10 transition-shadow duration-300">
-            <div className="aspect-video relative overflow-hidden">
-              <Image
-                src={getImageUrl(project.imageUrlId)}
-                alt={project.title}
-                fill
-                className="object-cover"
-                data-ai-hint={getImageHint(project.imageUrlId)}
-                sizes="(max-width: 768px) 100vw, 50vw"
-              />
-            </div>
             <CardHeader>
               <CardTitle>{project.title}</CardTitle>
             </CardHeader>
             <CardContent className="flex-grow">
-              <p className="text-muted-foreground line-clamp-3">{project.description}</p>
+              <p className="text-muted-foreground">{project.description}</p>
             </CardContent>
             <CardFooter className="flex-col items-start gap-4">
                <div className="flex flex-wrap gap-2">
