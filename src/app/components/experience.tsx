@@ -1,6 +1,5 @@
 import { experiences } from '@/lib/portfolio-data';
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from '@/components/ui/card';
-import { Check } from 'lucide-react';
+import { Briefcase } from 'lucide-react';
 
 export default function Experience() {
   return (
@@ -10,30 +9,27 @@ export default function Experience() {
           Work Experience
         </h2>
         <p className="mt-4 text-center text-muted-foreground">My professional journey so far.</p>
-        <div className="mt-12 space-y-8 relative before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:bg-border/70 before:origin-top">
-          {experiences.map((exp, index) => (
-            <div key={index} className="pl-10 relative before:absolute before:left-5 before:top-2 before:h-4 before:w-4 before:rounded-full before:bg-primary before:-translate-x-1/2 before:border-4 before:border-background">
-              <Card>
-                <CardHeader>
-                  <CardTitle className="text-xl font-bold">{exp.role}</CardTitle>
-                  <CardDescription className="flex flex-col sm:flex-row sm:items-center sm:gap-4 pt-1">
-                    <span>{exp.company} - {exp.location}</span>
-                    <span className="text-xs sm:before:content-['•'] sm:before:mr-4 text-muted-foreground">{exp.period}</span>
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <ul className="space-y-2">
-                    {exp.tasks.map((task, i) => (
-                      <li key={i} className="flex items-start gap-2 text-muted-foreground">
-                        <Check className="h-4 w-4 mt-1 text-accent flex-shrink-0" />
-                        <span>{task}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </CardContent>
-              </Card>
-            </div>
-          ))}
+        <div className="mt-12">
+          <ol className="relative border-l border-border">
+            {experiences.map((exp, index) => (
+              <li key={index} className="mb-10 ml-6">
+                <span className="absolute flex items-center justify-center w-6 h-6 bg-primary/20 rounded-full -left-3 ring-8 ring-background">
+                  <Briefcase className="w-3 h-3 text-primary" />
+                </span>
+                <h3 className="flex items-center mb-1 text-lg font-semibold text-foreground">
+                  {exp.role}
+                </h3>
+                <time className="block mb-2 text-sm font-normal leading-none text-muted-foreground">
+                  {exp.company} - {exp.location} | {exp.period}
+                </time>
+                <ul className="space-y-2 list-disc pl-4 text-muted-foreground">
+                  {exp.tasks.map((task, i) => (
+                    <li key={i}>{task}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
