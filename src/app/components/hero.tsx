@@ -2,6 +2,7 @@ import Image from 'next/image';
 import { personalInfo } from '@/lib/portfolio-data';
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Mail, Download } from 'lucide-react';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const socialLinks = [
   { href: personalInfo.linkedin, icon: Linkedin, label: 'LinkedIn' },
@@ -10,6 +11,8 @@ const socialLinks = [
 ];
 
 export default function Hero() {
+  const profileImage = PlaceHolderImages.find(p => p.id === 'profile-picture');
+
   return (
     <section id="hero" className="container py-24 sm:py-32">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
@@ -44,14 +47,17 @@ export default function Hero() {
         </div>
         <div className="relative w-full max-w-sm mx-auto lg:mx-0 lg:max-w-none">
           <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl -z-10"></div>
-          <Image
-            src="/profile.png"
-            alt="Mark Anthony Matuguina"
-            width={500}
-            height={667}
-            className="relative rounded-3xl"
-            priority
-          />
+          {profileImage && (
+            <Image
+              src={profileImage.imageUrl}
+              alt={profileImage.description}
+              width={500}
+              height={667}
+              className="relative rounded-3xl"
+              priority
+              data-ai-hint={profileImage.imageHint}
+            />
+          )}
         </div>
       </div>
     </section>
