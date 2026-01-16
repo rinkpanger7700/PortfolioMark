@@ -2,7 +2,6 @@ import Image from 'next/image';
 import { personalInfo } from '@/lib/portfolio-data';
 import { Button } from '@/components/ui/button';
 import { Github, Linkedin, Mail, Download } from 'lucide-react';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 const socialLinks = [
   { href: personalInfo.linkedin, icon: Linkedin, label: 'LinkedIn' },
@@ -11,7 +10,7 @@ const socialLinks = [
 ];
 
 export default function Hero() {
-  const profileImage = PlaceHolderImages.find(p => p.id === 'profile-picture');
+  const profileImageUrl = "https://storage.googleapis.com/project-spark-341215.appspot.com/953e54f9-299f-4342-8a93-8f0a73a31c55";
 
   return (
     <section id="hero" className="container py-24 sm:py-32">
@@ -47,17 +46,16 @@ export default function Hero() {
         </div>
         <div className="relative w-full max-w-sm mx-auto lg:mx-0 lg:max-w-none">
           <div className="absolute inset-0 bg-primary/20 rounded-full blur-3xl -z-10"></div>
-          {profileImage && (
+          
             <Image
-              src={profileImage.imageUrl}
-              alt={profileImage.description}
+              src={profileImageUrl}
+              alt="A portrait of Mark Anthony Matuguina"
               width={500}
               height={667}
               className="relative rounded-3xl"
               priority
-              data-ai-hint={profileImage.imageHint}
+              data-ai-hint="male portrait"
             />
-          )}
         </div>
       </div>
     </section>
