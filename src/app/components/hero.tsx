@@ -26,7 +26,7 @@ export default function Hero() {
               </a>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href="/resume.pdf" target="_blank" download>
+              <a href="https://drive.google.com/file/d/1-Nft-CKn2diEbO9x4nk9hN3lmxRgeu1G/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
                 <Download className="mr-2 h-4 w-4" />
                 Download CV
               </a>

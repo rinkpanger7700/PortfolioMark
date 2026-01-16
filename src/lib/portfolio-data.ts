@@ -5,7 +5,7 @@ export const personalInfo = {
   email: "markanthonymatuguina23@gmail.com",
   phone: "+639 3668 49967",
   linkedin: "https://linkedin.com/in/mark-matuguina/",
-  github: "https://github.com/mamatuguina",
+  github: "https://github.com/rinkpanger7700",
   bio: "A passionate and experienced Software Engineer with a strong background in developing custom business applications, mobile interfaces, and server-rendered web pages. Proven ability in automating workflows, designing interactive data visualizations, and ensuring consistent user experiences across platforms. Eager to leverage a diverse skill set to build innovative and impactful solutions."
 };
 
