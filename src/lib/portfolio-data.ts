@@ -1,7 +1,7 @@
 export const personalInfo = {
   name: "Mark Anthony Matuguina",
   title: "Software Engineer",
-  location: "San Juan City, Philippines",
+  location: "Philippines",
   email: "markanthonymatuguina23@gmail.com",
   phone: "+639 3668 49967",
   linkedin: "https://linkedin.com/in/mark-matuguina/",
