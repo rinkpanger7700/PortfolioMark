@@ -93,7 +93,6 @@ export const projects = [
       "Designed user-friendly interfaces and optimized performance for smooth mobile interactions."
     ],
     technologies: ["React Native", "Expo", "TailwindCSS", "Redux", "VS Code"],
-    imageUrlId: "project-learnlive",
     link: null
   },
   {
@@ -106,7 +105,6 @@ export const projects = [
       "Implemented attendance tracking, podcast sharing, and video-sharing features."
     ],
     technologies: ["Swift", "XCode", "UIKit"],
-    imageUrlId: "project-learnlab",
     link: "https://apps.apple.com/ph/app/learnlab-education/id1643466062"
   }
 ];
